@@ -1,122 +1,577 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
   <title>당곡고등학교 오늘의 급식</title>
+
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
-      background-color: #f4f6f9;
-      color: #222;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      margin: 0;
       min-height: 100vh;
-      padding: 20px;
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic",
+        -apple-system, sans-serif;
+      background: #f4f6fb;
+      color: #202b3c;
     }
 
-    .card {
-      background: #ffffff;
-      width: 100%;
-      max-width: 440px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      padding: 28px 24px;
+    .container {
+      width: min(100% - 32px, 540px);
+      margin: 0 auto;
+      padding: 55px 0;
     }
 
     header {
-      text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
-    header .badge {
-      display: inline-block;
-      background: #e8f1ff;
-      color: #2563eb;
+    .school-name {
       font-size: 13px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      font-weight: bold;
+      color: #72809a;
+      margin-bottom: 12px;
     }
 
-    header h1 {
-      font-size: 22px;
-      font-weight: 700;
-      color: #111827;
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1.5px;
+      margin: 0;
     }
 
-    .date-picker-box {
+    .subtitle {
+      color: #8792a5;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .date-card,
+    .meal-card {
+      background: white;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 5px 24px rgba(30, 50, 80, .05);
+    }
+
+    .date-card {
+      margin-bottom: 18px;
+    }
+
+    .date-label {
+      display: block;
+      font-size: 13px;
+      color: #72809a;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .date-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="date"] {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #e0e6ef;
+      border-radius: 10px;
+      font-size: 14px;
+      background: white;
+      color: #273449;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 0 17px;
+      background: #5277e8;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3d61d1;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .meal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
-    .date-picker-box input[type="date"] {
-      flex: 1;
-      font-family: inherit;
+    .meal-title {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: #fff0e8;
+      color: #e47a45;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu-list li {
+      padding: 13px 0;
+      border-bottom: 1px solid #f0f2f6;
       font-size: 15px;
-      font-weight: 500;
-      color: #1f2937;
-      background: #f9fafb;
-      border: 1px solid #d1d5db;
+      line-height: 1.5;
+    }
+
+    .menu-list li:last-child {
+      border-bottom: none;
+    }
+
+    .menu-list li::before {
+      content: "🍽️";
+      margin-right: 10px;
+    }
+
+    .calorie-box {
+      margin-top: 22px;
+      padding: 17px;
+      background: #f1f5ff;
       border-radius: 12px;
-      padding: 10px 14px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .date-picker-box input[type="date"]:focus {
-      border-color: #2563eb;
-    }
-
-    .nav-btn {
-      background: #f3f4f6;
-      border: none;
-      color: #374151;
-      font-size: 16px;
-      font-weight: 600;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .nav-btn:hover {
-      background: #e5e7eb;
-    }
-
-    .today-btn {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 0 14px;
-      height: 42px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .today-btn:hover {
-      background: #1d4ed8;
-    }
-
-    .meal-box {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 16px;
-      padding: 20px;
-      min-height: 220px;
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .calorie-label {
+      font-size: 13px;
+      color: #687792;
+      font-weight: bold;
+    }
+
+    .calorie-value {
+      font-size: 20px;
+      color: #4268df;
+      font-weight: 800;
+    }
+
+    .message {
+      text-align: center;
+      padding: 40px 12px;
+      color: #8290a4;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .message .emoji {
+      display: block;
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .message strong {
+      color: #526078;
+    }
+
+    .error {
+      color: #d85d5d;
+    }
+
+    .loading {
+      animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: .4; }
+      to { opacity: 1; }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 11px;
+      color: #a0aaba;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 400px) {
+      .container {
+        padding-top: 35px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header>
+      <div class="school-name">DANGGOK HIGH SCHOOL</div>
+      <h1>오늘의 급식 🍚</h1>
+      <div class="subtitle">
+        당곡고등학교 점심 메뉴를 확인해 보세요.
+      </div>
+    </header>
+
+    <section class="date-card">
+      <label class="date-label" for="datePicker">
+        📅 날짜 선택
+      </label>
+
+      <div class="date-controls">
+        <input type="date" id="datePicker">
+        <button id="searchBtn" type="button">
+          조회하기
+        </button>
+      </div>
+    </section>
+
+    <section class="meal-card">
+
+      <div class="meal-header">
+        <div class="meal-title" id="selectedDate">
+          점심 급식
+        </div>
+        <span class="badge">LUNCH</span>
+      </div>
+
+      <div id="mealContent">
+        <div class="message loading">
+          🍚 급식 정보를 불러오는 중입니다.
+        </div>
+      </div>
+
+    </section>
+
+    <footer>
+      급식 정보 제공 : 나이스 교육정보 개방 포털<br>
+      당곡고등학교 · 중식
+    </footer>
+
+  </main>
+
+  <script>
+    // ===================================
+    // 나이스 API 설정
+    // ===================================
+
+    const API_URL =
+      "https://open.neis.go.kr/hub/mealServiceDietInfo";
+
+    const SCHOOL = {
+      educationCode: "B10",
+      schoolCode: "7010073",
+      mealCode: "2"
+    };
+
+    const datePicker =
+      document.getElementById("datePicker");
+
+    const mealContent =
+      document.getElementById("mealContent");
+
+    const selectedDate =
+      document.getElementById("selectedDate");
+
+    const searchBtn =
+      document.getElementById("searchBtn");
+
+
+    // ===================================
+    // 한국 시간 기준 오늘 날짜
+    // ===================================
+
+    function getKoreanToday() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+
+      const values = {};
+
+      parts.forEach(part => {
+        values[part.type] = part.value;
+      });
+
+      return `${values.year}-${values.month}-${values.day}`;
+    }
+
+
+    // ===================================
+    // 날짜 변환
+    // ===================================
+
+    function formatApiDate(date) {
+      return date.replaceAll("-", "");
+    }
+
+    function formatDisplayDate(date) {
+      const d = new Date(date + "T12:00:00");
+
+      return new Intl.DateTimeFormat("ko-KR", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      }).format(d);
+    }
+
+
+    // ===================================
+    // 알레르기 번호 제거
+    // 예: 김치(5.6.9) -> 김치
+    // ===================================
+
+    function cleanMenu(menu) {
+      return menu
+        .replace(/\s*\(\s*\d+(?:\s*[.,]\s*\d+)*\s*\)\s*$/g, "")
+        .trim();
+    }
+
+
+    // ===================================
+    // 메뉴 파싱
+    // ===================================
+
+    function parseMenus(rawMenu) {
+      const temp = document.createElement("div");
+
+      temp.innerHTML = rawMenu.replace(
+        /<br\s*\/?>/gi,
+        "\n"
+      );
+
+      return temp.textContent
+        .split(/\n/)
+        .map(item => cleanMenu(item))
+        .filter(item => item.length > 0);
+    }
+
+
+    // ===================================
+    // HTML 특수문자 처리
+    // ===================================
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+
+    // ===================================
+    // 급식 조회
+    // ===================================
+
+    async function loadMeal() {
+
+      const selected = datePicker.value;
+
+      if (!selected) {
+        alert("날짜를 선택해 주세요.");
+        return;
+      }
+
+      const apiDate = formatApiDate(selected);
+
+      selectedDate.textContent =
+        formatDisplayDate(selected);
+
+      mealContent.innerHTML = `
+        <div class="message loading">
+          🍚 급식 정보를 불러오고 있습니다.
+        </div>
+      `;
+
+      searchBtn.disabled = true;
+      searchBtn.textContent = "조회 중";
+
+      try {
+
+        const params = new URLSearchParams({
+          Type: "json",
+          ATPT_OFCDC_SC_CODE: SCHOOL.educationCode,
+          SD_SCHUL_CODE: SCHOOL.schoolCode,
+          MMEAL_SC_CODE: SCHOOL.mealCode,
+          MLSV_YMD: apiDate
+        });
+
+        const response = await fetch(
+          `${API_URL}?${params.toString()}`
+        );
+
+        if (!response.ok) {
+          throw new Error("API 서버 응답 오류");
+        }
+
+        const data = await response.json();
+
+        // 급식 데이터가 없는 경우
+        if (!data.mealServiceDietInfo) {
+
+          if (data.RESULT?.CODE === "INFO-200") {
+            showNoMeal();
+            return;
+          }
+
+          throw new Error(
+            data.RESULT?.MESSAGE ||
+            "급식 정보를 찾을 수 없습니다."
+          );
+        }
+
+        const rows =
+          data.mealServiceDietInfo[1]?.row;
+
+        if (!rows || rows.length === 0) {
+          showNoMeal();
+          return;
+        }
+
+        const meal = rows.find(
+          row => row.MLSV_YMD === apiDate
+        );
+
+        if (!meal) {
+          showNoMeal();
+          return;
+        }
+
+        showMeal(meal);
+
+      } catch (error) {
+
+        console.error("급식 조회 오류:", error);
+
+        mealContent.innerHTML = `
+          <div class="message error">
+            <span class="emoji">⚠️</span>
+            <strong>급식 정보를 불러오지 못했습니다.</strong>
+            <br>
+            인터넷 연결이나 API 접속 상태를 확인해 주세요.
+            <br><br>
+            <button type="button" id="retryBtn">
+              다시 시도
+            </button>
+          </div>
+        `;
+
+        document.getElementById("retryBtn")
+          .addEventListener("click", loadMeal);
+
+      } finally {
+
+        searchBtn.disabled = false;
+        searchBtn.textContent = "조회하기";
+
+      }
+    }
+
+
+    // ===================================
+    // 급식 정보 출력
+    // ===================================
+
+    function showMeal(meal) {
+
+      const menus = parseMenus(meal.DDISH_NM || "");
+
+      if (menus.length === 0) {
+        showNoMeal();
+        return;
+      }
+
+      const menuHTML = menus.map(menu => `
+        <li>${escapeHTML(menu)}</li>
+      `).join("");
+
+      mealContent.innerHTML = `
+        <ul class="menu-list">
+          ${menuHTML}
+        </ul>
+
+        <div class="calorie-box">
+          <span class="calorie-label">
+            🔥 총 열량
+          </span>
+
+          <span class="calorie-value">
+            ${escapeHTML(meal.CAL_INFO || "정보 없음")}
+          </span>
+        </div>
+      `;
+    }
+
+
+    // ===================================
+    // 급식이 없는 날
+    // ===================================
+
+    function showNoMeal() {
+
+      mealContent.innerHTML = `
+        <div class="message">
+          <span class="emoji">🍃</span>
+
+          <strong>
+            오늘은 등록된 급식이 없습니다.
+          </strong>
+
+          <br>
+
+          급식이 제공되지 않는 날이거나<br>
+          아직 급식 정보가 등록되지 않았을 수 있습니다.
+        </div>
+      `;
+    }
+
+
+    // ===================================
+    // 이벤트 등록
+    // ===================================
+
+    searchBtn.addEventListener("click", loadMeal);
+
+    datePicker.addEventListener("change", loadMeal);
+
+
+    // ===================================
+    // 페이지 최초 실행
+    // 한국 시간 기준 오늘 급식 자동 조회
+    // ===================================
+
+    datePicker.value = getKoreanToday();
+
+    loadMeal();
+
+  </script>
+
+</body>
+</html>
